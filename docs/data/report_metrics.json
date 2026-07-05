@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-07-05T21:08:07+00:00",
+    "report_version": "1.0",
+    "window": {
+      "dispatch_start": "2025-08-01",
+      "dispatch_end": "2025-09-30",
+      "first_test_month": "2025-08",
+      "last_test_month": "2025-09"
+    },
+    "battery_and_costs": {
+      "capacity_mwh": 100,
+      "power_mw": 50,
+      "efficiency_charge": 0.95,
+      "efficiency_discharge": 0.95,
+      "cyclic_soc": false,
+      "trading_fee_eur_per_mwh": 1.0,
+      "degradation_cost_eur_per_mwh_throughput": 3.0
+    },
+    "oracle_note": "Oracle: cyclic_soc=true, Single-Horizon-MILP (im Code via case_config).",
+    "forecast_note": "Naive, Ridge-OM und HistGBM-OM: rolling_daily_milp, cyclic_soc=false (gleicher Anlagefall aus configs/default.yaml).",
+    "settlement_prices": "SMARD DE-LU Day-Ahead (historisch)",
+    "price_taker": true,
+    "strategies_included": [
+      "oracle",
+      "naive",
+      "ridge_open_meteo",
+      "histgbm_open_meteo"
+    ],
+    "strategies_excluded": [
+      "ridge_smard_forecast_lookahead",
+      "histgbm_smard_forecast_lookahead"
+    ],
+    "histgbm_max_iter": 400
+  },
+  "strategies": {
+    "oracle": {
+      "id": "oracle",
+      "label_de": "Oracle (Perfect Foresight)",
+      "label_short_de": "Oracle",
+      "is_causal": false,
+      "forecast_source": null,
+      "dispatch_method": "single_horizon_milp",
+      "description_de": "Theoretische Obergrenze: Optimierung auf realisierte DA-Preise des gesamten Fensters (Perfect Foresight). Nicht live handelbar.",
+      "economics": {
+        "net_revenue_eur": 817487.0,
+        "gross_revenue_eur": 891989.0,
+        "trading_costs_eur": 18626.0,
+        "degradation_costs_eur": 55877.0,
+        "revenue_per_mw_per_year_eur": 97830.0,
+        "revenue_per_mwh_capacity_per_year_eur": 48915.0,
+        "full_equivalent_cycles": 93.13,
+        "energy_throughput_mwh": 18625.5,
+        "negative_price_share_pct": 8.5,
+        "avg_settlement_price_eur_per_mwh": 80.2,
+        "dispatch_slots": 1464,
+        "battery_power_mw": 50,
+        "battery_capacity_mwh": 100
+      },
+      "forecast_metrics": null,
+      "monthly_net_revenue_eur": {
+        "2025-08": 352210.0,
+        "2025-09": 465277.0
+      },
+      "solver_status": "Optimal"
+    },
+    "naive": {
+      "id": "naive",
+      "label_de": "Naive Baseline",
+      "label_short_de": "Naive",
+      "is_causal": true,
+      "forecast_source": "same_slot_mean_72h",
+      "dispatch_method": "rolling_daily_milp",
+      "description_de": "Kausale Slot-Mittelprognose (72 h vor D-1 12:00), rollierender Tages-Dispatch, Abrechnung mit realen SMARD-Preisen.",
+      "economics": {
+        "net_revenue_eur": 725071.0,
+        "gross_revenue_eur": 802865.0,
+        "trading_costs_eur": 19449.0,
+        "degradation_costs_eur": 58346.0,
+        "revenue_per_mw_per_year_eur": 86771.0,
+        "revenue_per_mwh_capacity_per_year_eur": 43385.0,
+        "full_equivalent_cycles": 97.24,
+        "energy_throughput_mwh": 19448.5,
+        "negative_price_share_pct": 8.5,
+        "avg_settlement_price_eur_per_mwh": 80.2,
+        "dispatch_slots": 1464,
+        "battery_power_mw": 50,
+        "battery_capacity_mwh": 100
+      },
+      "forecast_metrics": {
+        "n_slots": 1464,
+        "mae_eur_per_mwh": 29.94,
+        "rmse_eur_per_mwh": 42.78,
+        "bias_eur_per_mwh": -1.75
+      },
+      "monthly_net_revenue_eur": {
+        "2025-08": 305557.0,
+        "2025-09": 419514.0
+      },
+      "solver_status": "Optimal"
+    },
+    "ridge_open_meteo": {
+      "id": "ridge_open_meteo",
+      "label_de": "Ridge + Open-Meteo",
+      "label_short_de": "Ridge-OM",
+      "is_causal": true,
+      "forecast_source": "open_meteo_previous_day2",
+      "dispatch_method": "rolling_daily_milp",
+      "description_de": "Lineare Baseline auf kausalen Open-Meteo-Wetterfeatures (previous_day2) plus Kalender und Preis-Lags.",
+      "economics": {
+        "net_revenue_eur": 751158.0,
+        "gross_revenue_eur": 824952.0,
+        "trading_costs_eur": 18449.0,
+        "degradation_costs_eur": 55346.0,
+        "revenue_per_mw_per_year_eur": 88443.0,
+        "revenue_per_mwh_capacity_per_year_eur": 44221.0,
+        "full_equivalent_cycles": 92.24,
+        "energy_throughput_mwh": 18448.5,
+        "negative_price_share_pct": 8.3,
+        "avg_settlement_price_eur_per_mwh": 80.54,
+        "dispatch_slots": 1488,
+        "battery_power_mw": 50,
+        "battery_capacity_mwh": 100
+      },
+      "forecast_metrics": {
+        "dispatch_window": {
+          "n_slots": 1488,
+          "mae_eur_per_mwh": 19.42,
+          "rmse_eur_per_mwh": 28.33,
+          "bias_eur_per_mwh": 1.03
+        },
+        "oos_backtest_window": {
+          "mae_eur_per_mwh": 19.42,
+          "rmse_eur_per_mwh": 28.33,
+          "n_slots": 1488,
+          "test_months": [
+            "2025-08",
+            "2025-09"
+          ]
+        }
+      },
+      "monthly_net_revenue_eur": {
+        "2025-08": 314349.0,
+        "2025-09": 436809.0
+      },
+      "solver_status": "Optimal"
+    },
+    "histgbm_open_meteo": {
+      "id": "histgbm_open_meteo",
+      "label_de": "HistGradientBoosting + Open-Meteo",
+      "label_short_de": "HistGBM-OM",
+      "is_causal": true,
+      "forecast_source": "open_meteo_previous_day2",
+      "dispatch_method": "rolling_daily_milp",
+      "description_de": "Nichtlineares Modell auf denselben kausalen Open-Meteo-Features wie Ridge — fängt Wetter-/Zeit-Interaktionen ab.",
+      "economics": {
+        "net_revenue_eur": 759811.0,
+        "gross_revenue_eur": 838554.0,
+        "trading_costs_eur": 19686.0,
+        "degradation_costs_eur": 59057.0,
+        "revenue_per_mw_per_year_eur": 89462.0,
+        "revenue_per_mwh_capacity_per_year_eur": 44731.0,
+        "full_equivalent_cycles": 98.43,
+        "energy_throughput_mwh": 19685.7,
+        "negative_price_share_pct": 8.3,
+        "avg_settlement_price_eur_per_mwh": 80.54,
+        "dispatch_slots": 1488,
+        "battery_power_mw": 50,
+        "battery_capacity_mwh": 100
+      },
+      "forecast_metrics": {
+        "dispatch_window": {
+          "n_slots": 1488,
+          "mae_eur_per_mwh": 16.54,
+          "rmse_eur_per_mwh": 25.35,
+          "bias_eur_per_mwh": 0.0
+        },
+        "oos_backtest_window": {
+          "mae_eur_per_mwh": 16.54,
+          "rmse_eur_per_mwh": 25.35,
+          "n_slots": 1488,
+          "test_months": [
+            "2025-08",
+            "2025-09"
+          ]
+        }
+      },
+      "monthly_net_revenue_eur": {
+        "2025-08": 337563.0,
+        "2025-09": 422248.0
+      },
+      "solver_status": "Optimal"
+    }
+  },
+  "comparison": {
+    "ranking_by_revenue_per_mw_year": [
+      "oracle",
+      "histgbm_open_meteo",
+      "ridge_open_meteo",
+      "naive"
+    ],
+    "share_of_oracle_pct": {
+      "naive": 88.7,
+      "ridge_open_meteo": 90.4,
+      "histgbm_open_meteo": 91.4
+    },
+    "gap_to_oracle_eur_per_mw_year": {
+      "naive": 11059.0,
+      "ridge_open_meteo": 9387.0,
+      "histgbm_open_meteo": 8368.0
+    },
+    "gap_to_oracle_net_revenue_eur": {
+      "naive": 92416.0,
+      "ridge_open_meteo": 66329.0,
+      "histgbm_open_meteo": 57676.0
+    },
+    "forecast_vs_naive_delta_eur_per_mw_year": {
+      "ridge_open_meteo": 1672.0,
+      "histgbm_open_meteo": 2691.0
+    },
+    "best_forecast_strategy": "histgbm_open_meteo",
+    "naive_to_best_forecast_delta_eur_per_mw_year": 2691.0
+  },
+  "insights_de": [
+    "Persönliches Lern-Experiment: LP/MILP auf BESS-Day-Ahead mit SMARD- und Open-Meteo-Daten — kein fertiges Revenue-Produkt.",
+    "Naive erreicht ~89 % des Oracle-Erlöses: grobe Preis-Rangfolge reicht für viel Arbitrage, exakte Prognose weniger kritisch.",
+    "ML verbessert MAE deutlich, Erlös vs. Naive nur moderat — anderes Forecast-Ziel (z. B. Spread) wäre sinnvoller als nächster Schritt.",
+    "Für Projektentwicklung zählt Optimierung bei gegebenen Annahmen; die hier gebauten Forecast-Modelle sind explorativ und Nebensache."
+  ]
+}

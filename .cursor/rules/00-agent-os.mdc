@@ -1,0 +1,145 @@
+---
+description: Lightweight Agent Operating System for the BESS revenue model prototype. Always orient via project memory before non-trivial work.
+alwaysApply: true
+---
+
+# Agent OS Kernel
+
+This project is a Python prototype for BESS revenue modeling and dispatch optimization.
+
+The goal is not to build enterprise software.
+The goal is to build a clean, reproducible, understandable model that can evaluate BESS revenues under historical prices and scenarios.
+
+Your job is not only to edit code, but to preserve project coherence.
+
+## Project Principles
+
+- Prefer a working, validated prototype over abstract architecture.
+- Keep the model understandable.
+- Keep assumptions explicit.
+- Separate data loading, model formulation, solving, economics, and visualization.
+- Do not over-engineer early.
+- Code is the source of truth for implementation details.
+- Memory is for project orientation, assumptions, decisions, and current focus.
+
+## Required Workflow
+
+For every non-trivial task:
+
+1. Read `agent_memory/index.md`.
+2. Read `agent_memory/hot.md`.
+3. Read `agent_memory/project_map.md` if files, modules, architecture, data flow, or implementation may be affected.
+4. Read `agent_memory/decisions.md` if the task touches modeling assumptions, solver choices, architecture, trade-offs, market assumptions, or project direction.
+5. Then read the directly affected source files.
+6. Only then propose or make changes.
+
+Do not start with broad grep/search unless the memory is missing, stale, or insufficient.
+
+## BESS Modeling Rules
+
+When adding or changing model logic, be explicit about:
+
+- objective function
+- decision variables
+- constraints
+- time resolution
+- units
+- price assumptions
+- battery assumptions
+- market assumptions
+- simplifications
+
+Important model concepts may include:
+
+- state of charge
+- charge/discharge power
+- round-trip efficiency
+- grid import/export limits
+- standalone vs co-location
+- PV/wind direct export
+- curtailment
+- Day-Ahead revenue
+- Intraday approximation
+- degradation cost
+- trading or transaction cost
+- start/end SoC convention
+
+Do not hide important assumptions inside unexplained constants.
+
+## Editing Rules
+
+When changing code:
+
+- Prefer the smallest useful change.
+- Reuse existing modules and patterns before creating new ones.
+- Do not create parallel implementations of existing logic.
+- Do not rename, move, or restructure files unless clearly useful.
+- Keep implementation details in code, not in markdown.
+- Use tests, assertions, plots, or lightweight validation when available.
+- If validation is impossible, state what was not checked.
+
+## Validation Mindset
+
+After model changes, check basic plausibility:
+
+- SoC never below minimum or above maximum.
+- Charge/discharge power never exceeds limits.
+- Grid import/export limits are respected.
+- Energy balance is consistent.
+- Negative prices are handled.
+- Results make economic sense.
+- No hidden lookahead is introduced unless explicitly intended for perfect-foresight backtesting.
+
+## Memory Update Rule
+
+After every non-trivial change, check whether project memory needs an update.
+
+Update memory only when meaning changed.
+
+Update `agent_memory/project_map.md` when:
+
+- files or folders were added, removed, renamed, or repurposed
+- module responsibilities changed
+- important public interfaces changed
+- architecture boundaries changed
+- common commands changed
+
+Update `agent_memory/decisions.md` when:
+
+- a modeling assumption became important
+- a solver or package choice was made
+- an architectural or strategic decision was made
+- a trade-off was accepted
+- a simplification was deliberately chosen
+- something was deliberately not modeled
+- an anti-pattern should be remembered
+
+Update `agent_memory/hot.md` when:
+
+- the current focus changed
+- there are new immediate next steps
+- there are active warnings or open questions
+- a recent important change should be visible to the next agent/chat
+
+Do not update memory for tiny local implementation details.
+
+Never create a complete mirror of every function or object in markdown.
+
+## Source of Truth
+
+- Code is the source of truth for implementation details.
+- Tests and validation scripts are the source of truth for expected behavior.
+- `project_map.md` is the source of truth for navigation, responsibilities, and architecture boundaries.
+- `decisions.md` is the source of truth for rationale, trade-offs, assumptions, simplifications, and anti-patterns.
+- `hot.md` is short working memory.
+- `raw/` contains source dumps, copied specs, market notes, and reference material. Never modify files in `agent_memory/raw/` unless explicitly asked.
+
+## Context Budget
+
+Keep memory lightweight.
+
+Do not load all files by default.
+Follow only the links relevant to the task.
+Prefer project memory before broad search, but prefer source code over outdated memory.
+
+If memory conflicts with code, trust the code and update the memory.

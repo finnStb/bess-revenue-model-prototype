@@ -1,0 +1,48 @@
+# Anlagefall / Backtest-Setup
+#
+# Hier: Battery, Kosten, Datenfenster, Forecast-Defaults.
+# Welche Strategie läuft (Oracle, Naive, Ridge, …) steht im Code oder:
+#   python src/main.py --mode oracle
+#   python src/main.py --mode naive
+#
+# Weitere Fälle: Datei kopieren (z.B. configs/kleinere_battery.yaml) und Parameter anpassen.
+
+project:
+  name: "Standalone BESS 50 MW / 100 MWh · SMARD DE-LU"
+  standalone: true
+  co_location: null
+
+battery:
+  capacity_mwh: 100
+  power_mw: 50
+  efficiency_charge: 0.95
+  efficiency_discharge: 0.95
+  soc_min_fraction: 0.05
+  soc_max_fraction: 0.95
+  initial_soc_fraction: 0.50
+  cyclic_soc: false
+
+grid:
+  max_export_mw: 50
+  max_import_mw: 50
+
+market:
+  markets:
+    - day_ahead
+
+costs:
+  trading_fee_eur_per_mwh: 1.0
+  degradation_cost_eur_per_mwh_throughput: 3.0
+
+forecast:
+  method: naive_same_slot_mean
+  lookback_hours: 72
+  auction_hour: 12
+  auction_minute: 0
+
+simulation:
+  timestep_hours: auto
+  start: "2024-01-01"
+  end: "2024-12-31"
+  data_source: csv
+  price_csv: auto

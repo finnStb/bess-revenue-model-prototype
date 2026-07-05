@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Daten & Ergebnisse (lokal, nicht committen)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+results/*
+!results/.gitkeep
+
+# IDE / lokal
+.idea/
+.vscode/
+*.swp
+agent_memory/.obsidian/
+.cursor/projects/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Eigenes
+orienterung-init/*
